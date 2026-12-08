@@ -48,30 +48,98 @@ import devlogData from "./data/devlogData.js";
 
 const projects = [
     {
+        slug: "vynn-mcp-gateway",
+        title: "Vynn Team MCP Gateway",
+        year: "2026",
+        category: "Infrastructure & AI",
+        tagline: "Kubernetes-native AI Tool Platform & Agent Studio",
+        stats: "Kubernetes (K3s) · Helm · OAuth 2.1 · MCP · React · Prometheus",
+        badge: "Live on AWS EC2 (K3s)",
+        stack: ["Kubernetes (K3s)", "Helm", "Node.js", "React", "OAuth 2.1", "MCP"],
+        bullets: [
+            "Aggregates upstream MCP servers behind one authenticated REST / Streamable HTTP endpoint",
+            "Agent studio with multi-turn tool-calling loop and multi-provider routing",
+            "OAuth 2.1 (PKCE), RBAC tool permissions, AES-256-GCM & default-deny NetworkPolicies"
+        ],
+        desc: "Vynn (Urumi) Team MCP Gateway is a Kubernetes-native AI tool platform that aggregates multiple upstream Model Context Protocol (MCP) servers behind a single authenticated REST / Streamable HTTP endpoint, paired with a multi-provider React agent studio.",
+        highlights: [
+            "Built an MCP gateway aggregating multiple upstream MCP servers behind one authenticated endpoint; deployed live on AWS EC2 (K3s) with Helm, Nginx ingress, and TLS using identical charts locally and in production.",
+            "Built an agent studio with a multi-turn tool-calling loop and multi-provider routing (OpenAI, Gemini, Groq, Ollama) in a React dashboard.",
+            "Secured with role-based tool permissions (mutating tools hidden from members and blocked with 403), an OAuth 2.1 server with PKCE, SSRF defense, AES-256-GCM encrypted credentials, and default-deny Kubernetes NetworkPolicies.",
+            "Added observability (Prometheus metrics for tool calls, errors, and latency per server, audit logs, health checks) and a circuit breaker so one upstream outage leaves the others serving."
+        ],
+        repo: "https://github.com/yash-pouranik/mcp-gateway-k8s",
+        live: "https://vynn.urbackend.in"
+    },
+    {
         slug: "urbackend",
         title: "urBackend",
         year: "2025 — 2026",
         category: "Infrastructure & Open Source",
-        tagline: "Instant Backend-as-a-Service (BaaS) Platform",
-        stats: "Node.js · Redis · MongoDB · AES-256-GCM · GSSoC'26 Maintainer",
+        tagline: "Multi-tenant Backend-as-a-Service (BaaS) Platform",
+        stats: "Node.js · Redis · BullMQ · MongoDB · AES-256-GCM · GSSoC'26 Maintainer",
         badge: "GSSoC'26 Official Project",
-        stack: ["Node.js", "Redis", "MongoDB", "AES-256-GCM"],
+        stack: ["Node.js", "Redis", "BullMQ", "MongoDB", "AES-256-GCM"],
         bullets: [
-            "Auth latency cut 70% with Redis cache-aside",
-            "AES-256-GCM encrypted DB connections + dynamic pooling",
-            "GSSoC'26 official — 40+ contributors, 100+ PRs reviewed, 48 stars"
+            "Supports 80+ developers; cut auth latency ~68% (800ms to 250ms) with Redis caching",
+            "3-service monorepo with per-tenant DB provisioning, RLS & atomic Redis quotas",
+            "GSSoC'26 official — 50+ contributors, 180+ PRs, 1300+ commits, 40+ stars"
         ],
-        desc: "urBackend is an open-source Backend-as-a-Service (BaaS) platform engineered to let developers spin up complete backend infrastructure — databases, authentication, file storage, and transactional emails — without writing server boilerplates.",
+        desc: "urBackend is a self-hostable, multi-tenant Backend-as-a-Service (BaaS) platform on Google Cloud engineered to give developers and businesses secure REST APIs, authentication, file storage, and transactional emails with zero backend boilerplate.",
         highlights: [
-            "Reduced authentication API latency by 70% (from 500ms down to 150ms) using a Redis cache-aside layer offloading MongoDB reads.",
-            "Engineered AES-256-GCM encrypted database connections with dynamic connection pooling to prevent connection leaks under burst load.",
-            "Implemented atomic MongoDB updates ($inc, $push) for quota enforcement, eliminating race conditions across concurrent API requests.",
-            "Decoupled public developer gateway APIs from internal management services, enabling independent auto-scaling of developer traffic.",
-            "Selected as an official GSSoC'2026 project — actively maintaining 40+ forks, 48 stars, and 100+ PR reviews from 40+ global open-source contributors."
+            "Designed a 3-service monorepo with per-tenant database provisioning, runtime schema validation, and row-level security (RLS); enforced per-tenant API, storage, and email quotas with atomic Redis counters.",
+            "Cut authentication latency by ~68% (800ms down to 250ms) using Redis caching, and offloaded data exports to BullMQ background jobs.",
+            "Encrypted stored MongoDB, AWS S3, Cloudflare R2, and Resend credentials with AES-256-GCM and dynamic connection pooling.",
+            "Selected as an official GSSoC'2026 project — 1300+ commits, 60+ forks, 40+ stars, 70+ PRs reviewed from 40+ external contributors (grew to 50 contributors & 180+ PRs; Maintainer ranked #227 of 40,000+)."
         ],
-        repo: "https://github.com/yash-pouranik/urBackend",
-        live: "https://urbackend.bitbros.in/",
-        docs: "https://docs.ub.bitbros.in/"
+        repo: "https://github.com/geturbackend/urBackend",
+        live: "https://urbackend.in/",
+        docs: "https://docs.urbackend.in/"
+    },
+    {
+        slug: "campusnotes",
+        title: "CampusNotes",
+        year: "2025 — 2026",
+        category: "Production Web System",
+        tagline: "AI-Powered Academic Notes Platform — Google Indexed",
+        stats: "120+ Verified Students · 15,000+ Downloads · 180+ Notes · Groq/Gemini · BullMQ",
+        badge: "120+ Users · 15k+ Downloads",
+        stack: ["Node.js", "MongoDB", "Redis", "BullMQ", "Groq / Gemini", "Cloudinary"],
+        bullets: [
+            "120+ verified students, 15,000+ downloads across 180+ notes — Google indexed",
+            "Groq/Gemini note summaries & RAG PDF chat assistant via BullMQ jobs",
+            "RBAC with admin moderation & round-robin Cloudinary direct uploads"
+        ],
+        desc: "CampusNotes is a production AI-powered academic distribution platform serving 120+ verified university students with 15,000+ downloads across 180+ peer-verified study materials. The platform is Google-indexed and ranks organically for targeted academic keywords like 'svvv notes' and 'campusnotes'.",
+        highlights: [
+            "Built and operate a full-stack platform used by 120+ verified students with 15,000+ downloads across 180+ notes, featuring RBAC with an admin moderation workflow and upvote ranking.",
+            "Shipped Groq/Gemini automatic note summaries and a RAG-based PDF chat assistant, running PDF extraction, LLM calls, and email delivery as BullMQ background jobs on Redis.",
+            "Architected a custom round-robin storage distribution across Cloudinary accounts with signed direct client-side uploads, keeping backend workers stateless."
+        ],
+        repo: "https://github.com/yash-pouranik/campusnotes",
+        live: "https://campusnotes.bitbros.in/"
+    },
+    {
+        slug: "cpgrams-privacy-layer",
+        title: "CPGRAMS Privacy Layer",
+        year: "2026",
+        category: "Infrastructure & AI",
+        tagline: "Privacy-Preserving Grievance Platform with Zero-Knowledge Identity",
+        stats: "Next.js · Express · OIDC (PKCE) · BullMQ · Redis · Pinecone · Prisma",
+        badge: "OIDC + 5-Stage LLM Pipeline",
+        stack: ["Next.js", "Express", "BullMQ", "Redis", "Pinecone", "Prisma", "MySQL", "MongoDB"],
+        bullets: [
+            "Separate OIDC provider (PKCE) with HMAC-SHA256 pairwise IDs for officers",
+            "PII in MySQL (Prisma) isolated from case data in MongoDB; 16 SSO CI tests",
+            "Async 5-stage BullMQ/Redis LLM pipeline with strict JSON-schema outputs"
+        ],
+        desc: "CPGRAMS Privacy Layer is a 3-service privacy-preserving grievance redressal platform built with Next.js and Express, decoupling citizen PII from officer case workflows while automating triage and duplicate detection via an async LLM pipeline.",
+        highlights: [
+            "Built a 3-service platform where citizens log in via a separate OIDC provider (PKCE) and officers see only HMAC-SHA256 pairwise IDs, isolating PII in MySQL (Prisma) from case data in MongoDB.",
+            "Implemented an async BullMQ/Redis pipeline of 5 LLM stages (triage, document check, Pinecone duplicate search, evidence ranking, officer assignment), each returning strict JSON-schema output.",
+            "Verified authentication boundaries with 16 automated SSO tests running in GitHub Actions CI."
+        ],
+        repo: "https://github.com/yash-pouranik/cpgrams-privacy-layer-zk-identity"
     },
     {
         slug: "errlocal",
@@ -125,31 +193,6 @@ const projects = [
         npm_cli: "https://www.npmjs.com/package/@kiroo/cli",
         npm_sdk: "https://www.npmjs.com/package/@kiroo/sdk",
         article: "https://medium.com/@yashpouranik124/stop-guessing-api-bugs-how-i-built-git-for-api-interactions-14a29d3bb428"
-    },
-    {
-        slug: "campusnotes",
-        title: "CampusNotes",
-        year: "2025",
-        category: "Production Web System",
-        tagline: "High-Traffic Academic Notes Platform — Google Indexed",
-        stats: "127 Signups · 8,077 Total Downloads · 6,450 Unique · Node.js · Cloudinary",
-        badge: "127 Users · 8k+ Downloads",
-        stack: ["Node.js", "MongoDB", "Cloudinary", "Express"],
-        bullets: [
-            "127 signups, 8,077 downloads — actively used in production",
-            "Google indexed for 'svvv notes', 'campusnotes' keywords",
-            "Round-robin Cloudinary across 3 accounts bypasses storage limits"
-        ],
-        desc: "CampusNotes is a production academic distribution platform serving university students with peer-verified study materials and PDF distribution. The platform is Google-indexed and ranks for targeted academic keywords like 'svvv notes' and 'campusnotes', driving organic traffic without any paid promotion.",
-        highlights: [
-            "Serves 127 verified signup users handling peak exam-season traffic with 8,077 total downloads (6,450 unique) across study materials.",
-            "Google-indexed and organically ranking for academic search keywords including 'svvv notes' and 'campusnotes' — zero paid promotion.",
-            "Architected a custom round-robin storage distribution algorithm across 3 Cloudinary accounts to bypass single-account free tier limits.",
-            "Implemented direct signed client-side uploads, keeping backend workers stateless and eliminating upload proxy latency.",
-            "Built upvote-weighted search algorithms to surface high-quality academic notes over low-quality submissions automatically."
-        ],
-        repo: "https://github.com/yash-pouranik/CampusNotes",
-        live: "https://campusnotes.bitbros.in/"
     },
     {
         slug: "nirvirodh",
@@ -247,33 +290,49 @@ const projects = [
 
 const articles = [
     {
+        title: "Building Kite: A Guardrailed DevSecOps Copilot on the Switch Protocol",
+        url: "https://medium.com/@yashpouranik124/building-kite-a-guardrailed-devsecops-copilot-on-the-switch-protocol-460ccedeb964",
+        date: "Nov 7, 2026",
+        readTime: "14 min read",
+        tag: "DevSecOps & AI",
+        description: "A technical deep dive into building a human-in-the-loop security assistant connecting Discord to Switch Protocol, inspecting live Kubernetes clusters with cryptographic plan verification."
+    },
+    {
         title: "Why Telegram is Spending Crores for a New Web Domain Called .gram",
-        url: "https://medium.com/@yashpouranik124/why-telegram-is-spending-crores-for-a-new-web-domain-called-gram-e6dd888f9302?sharedUserId=yashpouranik124",
-        date: "Aug 18",
+        url: "https://medium.com/@yashpouranik124/why-telegram-is-spending-crores-for-a-new-web-domain-called-gram-e6dd888f9302",
+        date: "Aug 20, 2026",
         readTime: "4 min read",
         tag: "Tech Strategy",
         description: "An analysis of Telegram's strategic application to ICANN for the '.gram' TLD and how registry ownership prevents platform DNS disruptions."
     },
     {
+        title: "From No-Backend to First Login: Supabase vs. urBackend",
+        url: "https://medium.com/@yashpouranik124/supabase-vs-urbackend-0f61fa8528a4",
+        date: "Aug 3, 2026",
+        readTime: "8 min read",
+        tag: "Backend Architecture",
+        description: "Comparing Supabase and urBackend when moving from a client-only static app to secure multi-tenant data persistence, auth, and storage."
+    },
+    {
         title: "I Had Zero Idea What RLS Was, So I Built It for MongoDB",
         url: "https://medium.com/@yashpouranik124/i-had-zero-idea-what-rls-was-so-i-built-it-for-mongodb-9f1e11eeba8a",
-        date: "Jul 25",
-        readTime: "7 min read",
+        date: "Jun 24, 2026",
+        readTime: "8 min read",
         tag: "System Design",
         description: "A deep dive into row-level security primitives and how I implemented custom RLS filters directly inside MongoDB queries for urBackend."
     },
     {
         title: "We Needed Soft Delete in Our Open-Source BaaS",
         url: "https://medium.com/@yashpouranik124/we-needed-soft-delete-in-our-open-source-baas-0659a5ba2e2f",
-        date: "Jun 6, 2026",
-        readTime: "5 min read",
+        date: "Jun 5, 2026",
+        readTime: "6 min read",
         tag: "Data Architecture",
         description: "Why hard deletion breaks relational integrity in BaaS environments, and how we implemented recoverable soft-deletes without polluting queries."
     },
     {
         title: "Implementing a Redis-Backed Login Lockout System in Node.js",
         url: "https://medium.com/@yashpouranik124/implementing-a-redis-backed-login-lockout-system-in-node-js-76f6b342452d",
-        date: "May 26, 2026",
+        date: "May 25, 2026",
         readTime: "3 min read",
         tag: "Security & Caching",
         description: "How to safeguard authentication routes against brute-force attacks using Redis sliding-window rate limiting and temporary lockouts."
@@ -282,28 +341,108 @@ const articles = [
         title: "Stop Guessing API Bugs: How I Built Git for API Interactions",
         url: "https://medium.com/@yashpouranik124/stop-guessing-api-bugs-how-i-built-git-for-api-interactions-14a29d3bb428",
         date: "Mar 16, 2026",
-        readTime: "15 min read",
+        readTime: "18 min read",
         tag: "Developer Tooling",
         description: "The architectural design story behind Kiroo — capturing deterministic API traffic snapshots for seamless debugging replays."
+    },
+    {
+        title: "urBackend — v0.2.0 — The Dynamic Infrastructure Update",
+        url: "https://medium.com/@yashpouranik124/urbackend-v0-2-0-the-dynamic-infrastructure-update-66cb3d037900",
+        date: "Mar 11, 2026",
+        readTime: "3 min read",
+        tag: "Release & Infra",
+        description: "Introducing BYO (Bring Your Own) database, storage, and email infrastructure with encrypted credential management in urBackend v0.2.0."
+    },
+    {
+        title: "Introducing errlocal v0.3.0: From Static Hints to Interactive Auto-Fixing",
+        url: "https://medium.com/@yashpouranik124/introducing-errlocal-v0-3-0-from-static-hints-to-interactive-auto-fixing-97d742b8eee6",
+        date: "Feb 21, 2026",
+        readTime: "4 min read",
+        tag: "Developer Tooling",
+        description: "Moving beyond progressive static error hints to interactive, code-aware auto-fixing directly inside the terminal."
+    },
+    {
+        title: "errlocal(V0.1.2) — AI‑Powered, Localized Debugging for the Command Line",
+        url: "https://medium.com/@yashpouranik124/errlocal-v0-1-2-ai-powered-localized-debugging-for-the-command-line-a6975789f762",
+        date: "Feb 20, 2026",
+        readTime: "5 min read",
+        tag: "Developer Tooling",
+        description: "How errlocal parses terminal stack traces and uses Groq LLM + Lingo.dev to deliver localized, step-by-step debugging guidance."
     }
 ];
 
 const videos = [
     {
-        id: "BxfQUFHwpLk",
-        title: "AI CLI that FIXES your code in the terminal! (errlocal v0.3.0 Demo)",
-        description: "A comprehensive demo of Errlocal CLI parsing raw terminal stack traces and streaming AI-suggested error fixes in real time.",
-        url: "https://youtu.be/BxfQUFHwpLk?si=jMPhC3fG6_a9VsGD",
-        date: "2026",
+        id: "kJiW5vHZOQM",
+        title: "My First App Lasted 3 Days. So I Built a Voice Khata for a Dairy Shop.",
+        description: "How a form-based credit ledger for Pandey Doodh Bhandar lasted 3 days — and why rebuilding it as a voice-first khata solved the real workflow.",
+        url: "https://youtu.be/kJiW5vHZOQM",
+        date: "Nov 2026",
+        duration: "2:58"
+    },
+    {
+        id: "IGbrkjlOiR0",
+        title: "A Dairy Shopkeeper Asked for a Voice-First Khata | Pandey Doodh Bhandar",
+        description: "Walkthrough of the voice-first credit ledger built for a local Indore dairy shopkeeper (#DeployWithEmbarko).",
+        url: "https://youtu.be/IGbrkjlOiR0",
+        date: "Nov 2026",
+        duration: "1:59"
+    },
+    {
+        id: "B9QOnqwWjek",
+        title: "Kite: A Guardrailed DevSecOps Copilot on Switch Protocol",
+        description: "Live demo of Kite — inspecting Kubernetes clusters via Discord with cryptographic tool-layer plan verification and dual-track remediations.",
+        url: "https://youtu.be/B9QOnqwWjek",
+        date: "Nov 2026",
+        duration: "2:19"
+    },
+    {
+        id: "r6e58UXxfVY",
+        title: "VYNN – Team MCP Gateway on Kubernetes (Helm, OAuth 2.1, K3s)",
+        description: "Full architecture & live demo of Vynn Team MCP Gateway: Kubernetes K3s deployment, Helm charts, OAuth 2.1 PKCE, RBAC, and multi-provider agent studio.",
+        url: "https://youtu.be/r6e58UXxfVY",
+        date: "Oct 2026",
+        duration: "19:33"
+    },
+    {
+        id: "EuZ__rt31bc",
+        title: "Privacy Print - Demo",
+        description: "Product demonstration of Privacy Print.",
+        url: "https://youtu.be/EuZ__rt31bc",
+        date: "Sep 2026",
+        duration: "1:34"
+    },
+    {
+        id: "17KfXosIttE",
+        title: "CyberTrace - Demo",
+        description: "Live walkthrough of CyberTrace (cybertrace.urbackend.in).",
+        url: "https://youtu.be/17KfXosIttE",
+        date: "Sep 2026",
         duration: "1:42"
+    },
+    {
+        id: "c3VIaiM4ks8",
+        title: "AssetFlow - Asset Management System",
+        description: "Demo of AssetFlow, an end-to-end asset management system.",
+        url: "https://youtu.be/c3VIaiM4ks8",
+        date: "Jul 2026",
+        duration: "3:13"
     },
     {
         id: "OKY3gWdeg4k",
         title: "Stop Guessing API Bugs: How I Built “Git” for API Interactions | kiroo",
         description: "Deep dive explaining the core concept of Kiroo — deterministic API recording, inspection, and replay logs directly in development.",
         url: "https://youtu.be/OKY3gWdeg4k?si=Yi3kFtGYJ0_wVfmU",
-        date: "2026",
+        date: "Mar 2026",
         duration: "4:15"
+    },
+    {
+        id: "BxfQUFHwpLk",
+        title: "AI CLI that FIXES your code in the terminal! (errlocal v0.3.0 Demo)",
+        description: "A comprehensive demo of Errlocal CLI parsing raw terminal stack traces and streaming AI-suggested error fixes in real time.",
+        url: "https://youtu.be/BxfQUFHwpLk?si=jMPhC3fG6_a9VsGD",
+        date: "Feb 2026",
+        duration: "1:42"
     }
 ];
 
@@ -323,23 +462,23 @@ app.get('/', async (req, res) => {
     try {
         const count = await trackVisit();
         res.render("index", {
-            title: "Yash Pouranik | Backend Engineer",
-            description: "Building reliable backend infrastructure for real-world products.",
+            title: "Yash Pouranik | Backend & AI Engineer",
+            description: "Building AI-powered systems, MCP gateways, and multi-tenant backend infrastructure.",
             canonical: "https://yashpouranik.urbackend.in/",
             activePage: "home",
-            featuredProjects: projects.slice(0, 4), // Top 4 backend-heavy projects
-            featuredArticles: articles,
+            featuredProjects: projects.slice(0, 4), // Top 4 Backend & AI projects
+            featuredArticles: articles.slice(0, 4),
             visitNumber: ordinalSuffix(count)
         });
     } catch (err) {
         console.error('Visit counter error:', err);
         res.render("index", {
-            title: "Yash Pouranik | Backend Engineer",
-            description: "Building reliable backend infrastructure for real-world products.",
+            title: "Yash Pouranik | Backend & AI Engineer",
+            description: "Building AI-powered systems, MCP gateways, and multi-tenant backend infrastructure.",
             canonical: "https://yashpouranik.urbackend.in/",
             activePage: "home",
             featuredProjects: projects.slice(0, 4),
-            featuredArticles: articles,
+            featuredArticles: articles.slice(0, 4),
             visitNumber: '1st'
         });
     }
