@@ -1045,7 +1045,7 @@ h1 {
     display: flex;
     align-items: flex-start;
     justify-content: center;
-    padding-top: 12vh;
+    padding: 12vh 16px 24px 16px;
     z-index: 1000;
     opacity: 0;
     pointer-events: none;
@@ -1702,6 +1702,62 @@ h1 {
     .navbar, .main-index, .main-content {
         padding-left: 16px;
         padding-right: 16px;
+    }
+
+    .navbar {
+        height: auto;
+        min-height: 60px;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding-top: 14px;
+        padding-bottom: 14px;
+    }
+
+    .nav-links {
+        order: 3;
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        gap: 4px;
+        padding-bottom: 2px;
+    }
+
+    .nav-links::-webkit-scrollbar {
+        display: none;
+    }
+
+    .nav-links a {
+        padding: 6px 10px;
+        white-space: nowrap;
+        flex-shrink: 0;
+    }
+
+    .index-header {
+        margin-top: 24px;
+        margin-bottom: 36px;
+    }
+
+    .hero-meta {
+        flex-wrap: wrap;
+        gap: 10px 14px;
+        font-size: 0.8rem;
+    }
+
+    .proof-grid {
+        grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    }
+
+    .cmd-overlay {
+        padding: 8vh 12px 16px 12px;
+    }
+
+    .cmd-results {
+        max-height: 50dvh;
+    }
+
+    .cmd-footer {
+        display: none;
     }
 
     h1 {
