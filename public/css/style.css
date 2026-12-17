@@ -627,6 +627,64 @@ h1 {
     transform: translateX(4px);
 }
 
+/* Testing & QA Card */
+.qa-header {
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.qa-header .section-title {
+    margin-bottom: 0;
+}
+
+.qa-sublabel {
+    font-size: 0.78rem;
+    font-family: 'JetBrains Mono', monospace;
+    color: #71717a;
+}
+
+.qa-card {
+    padding: 20px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-card);
+    border-radius: 8px;
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.qa-card:hover {
+    border-color: var(--border-card-hover);
+}
+
+.qa-summary {
+    font-size: 0.96rem;
+    color: #e4e4e7;
+    line-height: 1.65;
+    margin-bottom: 14px;
+}
+
+.qa-bullets {
+    margin-bottom: 16px;
+}
+
+.qa-bullets strong {
+    color: #e4e4e7;
+    font-weight: 600;
+}
+
+.qa-card code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82em;
+    color: #e4e4e7;
+    background: #0d0c12;
+    border: 1px solid #1c1b24;
+    border-radius: 4px;
+    padding: 1px 5px;
+}
+
+.qa-tags {
+    margin-bottom: 0;
+}
+
 /* Services / Focus Grid */
 .services-grid {
     display: flex;
