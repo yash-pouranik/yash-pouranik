@@ -2,70 +2,52 @@
 
 # Hi, I'm Yash Pouranik
 
-**Backend Engineer | Open Source Maintainer | Developer Tools**
+**Backend Engineer · Open Source Maintainer · Developer Tools**
+B.Tech CSE, 2027 batch · Open to full-time backend roles from January 2027
 
-I build backend infrastructure, multi-tenant systems, and developer tools using Node.js, MongoDB, and Redis.
+I build backend infrastructure, multi-tenant systems and developer tools with Node.js, MongoDB and Redis.
 
-Currently maintaining **urBackend**, an open-source Backend-as-a-Service platform used by 80+ developers.
+## Featured Projects
 
-Previously, Node.js Teaching Assistant at Apna College, mentoring 200+ engineering students.
+### Urumi MCP Gateway
+<!-- TODO: add one line on what it does, 2 technical highlights, repo link and demo video link -->
 
----
+### [urBackend](https://github.com/yash-pouranik/urBackend)
+Open-source, MongoDB-native Backend-as-a-Service. Bring your own MongoDB: user data stays in your database.
 
-### Tech Stack
+- Multi-tenant connection pooling with application-level RLS
+- OAuth with JWKS and Redis-backed refresh token rotation with replay detection
+- AES-256-GCM encryption for stored credentials
+- Cut authentication latency from 800ms to 250ms using Redis caching
+- 80+ developers · MongoDB for Startups · Mintlify OSS Program
 
-**Languages:** JavaScript, Java
+### [CampusNotes](https://github.com/yash-pouranik/campusnotes)
+Academic notes sharing platform with 120+ verified users and 15,000+ downloads.
 
-**Backend:** Node.js, Express.js, REST APIs, JWT, MVC, Rate Limiting
+- Async processing with Redis and BullMQ, AI summaries and chat with Groq and Gemini
+- RBAC, admin moderation and optimized Cloudinary storage
 
-**Databases:** MongoDB, PostgreSQL, MySQL, Redis
+## Open Source & Experience
 
-**Infrastructure:** Docker, Nginx, AWS, Cloudflare R2, Render
+- **Project Admin, GirlScript Summer of Code 2026:** urBackend drew 50 contributors and 180+ PRs
+- **Maintainer, urBackend:** 1,300+ commits, 60+ forks, reviewed 70+ PRs from 40+ contributors
+- **Node.js Teaching Assistant, Apna College** (Jul–Nov 2025): mentored 200+ students
 
-**Tools:** Git, GitHub, BullMQ
+## Tech Stack
 
----
+- **Languages:** JavaScript, Java
+- **Backend:** Node.js, Express.js, REST APIs, JWT, MVC, Rate Limiting
+- **Databases:** MongoDB, PostgreSQL, MySQL, Redis
+- **Infrastructure:** Docker, Nginx, AWS, Cloudflare R2, Render
+- **Tools:** Git, GitHub, BullMQ
 
-### Featured Projects
+## Achievements
 
-**[urBackend](https://github.com/yash-pouranik/urBackend)** — Open-source Backend-as-a-Service
+- #227 of 40,000+ in GirlScript Summer of Code 2026
+- 2nd place, Technical Writing Competition
+- Top 25 of ~800 teams, Tutedude Hackathon (built GullyBazar in 48 hours)
 
-- Built a self-hostable alternative to Firebase and Supabase.
-- Multi-tenant architecture with dynamic MongoDB provisioning and application-level RLS.
-- Reduced authentication latency by ~68% (800ms → 250ms) using Redis caching.
-- AES-256-GCM encryption for sensitive credentials.
-- 80+ developers and 2 production SDK users.
+## Connect
 
-**[CampusNotes](https://github.com/yash-pouranik/campusnotes)** — Academic Notes Sharing Platform
 
-- Built and deployed a platform serving 120+ verified users.
-- 15,000+ downloads across 180+ academic notes.
-- Implemented Redis and BullMQ for asynchronous processing.
-- Integrated AI-powered summaries and chat using Groq and Gemini.
-- Implemented RBAC, admin moderation, and optimized Cloudinary storage.
-
----
-
-### Open Source & Experience
-
-- Maintainer of urBackend with 1,300+ commits, 60+ forks, and 40+ stars.
-- Reviewed 70+ pull requests from 40+ external contributors.
-- Project Maintainer at GirlScript Summer of Code 2026.
-- Node.js Teaching Assistant at Apna College (July–November 2025).
-- Mentored 200+ students in JavaScript, Node.js, Express, and MongoDB.
-
----
-
-### Achievements
-
-- **#227 / 40,000+** — GirlScript Summer of Code 2026.
-- **2nd Place** — Technical Writing Competition.
-- **Top 25 / ~800 teams** — Tutedude Hackathon; built GullyBazar in 48 hours.
-
----
-
-### Connect
-
-[Portfolio](https://yashpouranik.bitbros.in) · [LinkedIn](https://linkedin.com/in/yash-pouranik30) · [Medium](https://medium.com/@yashpouranik124) · [YouTube](https://youtube.com/@Yashpouranik)
-
-Open to backend engineering opportunities, internships, and interesting open-source collaborations.
+[Portfolio](https://yashpouranik.bitbros.in/)· [LinkedIn](https://linkedin.com/in/yash-pouranik30) · [Medium](https://medium.com/@yashpouranik124) · [YouTube](https://youtube.com/@Yashpouranik)
