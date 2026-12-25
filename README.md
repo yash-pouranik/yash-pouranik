@@ -9,8 +9,12 @@ I build backend infrastructure, multi-tenant systems and developer tools with No
 
 ## Featured Projects
 
-### Urumi MCP Gateway
-<!-- TODO: add one line on what it does, 2 technical highlights, repo link and demo video link -->
+### [Urumi MCP Gateway](https://github.com/yash-pouranik/mcp-gateway-k8s)
+Kubernetes-native gateway that puts multiple MCP servers behind one authenticated Streamable HTTP endpoint. [Live](https://vynn.urbackend.in) · [Demo](https://youtu.be/r6e58UXxfVY)
+
+- OAuth 2.1 with PKCE and dynamic client registration, so Claude and ChatGPT connectors log in via browser
+- Role-based tool permissions, SSRF protection, AES-256-GCM encrypted upstream credentials and audit logs
+- Deployed with Helm on K3s (AWS EC2), with NetworkPolicies and Prometheus metrics
 
 ### [urBackend](https://github.com/yash-pouranik/urBackend)
 Open-source, MongoDB-native Backend-as-a-Service. Bring your own MongoDB: user data stays in your database.
@@ -49,5 +53,4 @@ Academic notes sharing platform with 120+ verified users and 15,000+ downloads.
 
 ## Connect
 
-
-[Portfolio](https://yashpouranik.bitbros.in/)· [LinkedIn](https://linkedin.com/in/yash-pouranik30) · [Medium](https://medium.com/@yashpouranik124) · [YouTube](https://youtube.com/@Yashpouranik)
+[Portfolio](https://yashpouranik.bitbros.in/) · [LinkedIn](https://linkedin.com/in/yash-pouranik30) · [Medium](https://medium.com/@yashpouranik124) · [YouTube](https://youtube.com/@Yashpouranik)
